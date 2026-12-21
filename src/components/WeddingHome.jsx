@@ -41,7 +41,7 @@ export default function WeddingHome({
           type="button"
           className={`floating-audio-btn ${isAudioOn ? 'is-playing' : ''}`}
           onClick={onToggleAudio}
-          aria-label={isAudioOn ? 'Mute ambient music' : 'Play ambient music'}
+          aria-label={isAudioOn ? 'Mute background song' : 'Play background song'}
           title={isAudioOn ? 'Mute' : 'Unmute'}
         >
           {isAudioOn ? (

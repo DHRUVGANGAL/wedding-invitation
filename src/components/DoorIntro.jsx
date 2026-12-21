@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { WEDDING_CONFIG } from '../data/weddingConfig';
-import { kashiAudio } from '../utils/ambientAudio';
 import './DoorIntro.css';
 
 const EMBERS = Array.from({ length: 18 }, (_, i) => ({
@@ -18,9 +17,7 @@ export default function DoorIntro({ isOpen, onOpenStart, onComplete }) {
   const handleOpenDoors = () => {
     if (opening) return;
     setOpening(true);
-    kashiAudio.playTempleBell();
-    const audioStarted = kashiAudio.startAmbient();
-    onOpenStart?.(audioStarted || kashiAudio.isPlaying);
+    onOpenStart?.();
 
     window.setTimeout(() => {
       setOpening(false);
