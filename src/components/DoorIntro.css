@@ -1,0 +1,371 @@
+.door-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #591616 0%, #2a0808 75%, #170404 100%);
+  overflow: hidden;
+  transition: opacity 0.7s ease 0.85s, visibility 0.7s ease 0.85s;
+}
+
+.door-intro-overlay.is-opening {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background: transparent;
+}
+
+.door-backdrop-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(231, 198, 112, 0.14), transparent 40%),
+    radial-gradient(circle at 80% 75%, rgba(200, 84, 23, 0.16), transparent 42%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(198, 150, 50, 0.04) 0px,
+      rgba(198, 150, 50, 0.04) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  transition: opacity 0.6s ease 0.25s;
+}
+
+.door-intro-overlay.is-opening .door-backdrop-pattern {
+  opacity: 0;
+}
+
+/* Warm golden sunrise bloom emerging as the gates swing open */
+.door-light-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(255, 224, 140, 0.92) 0%, rgba(240, 168, 48, 0.45) 32%, transparent 70%);
+  transition: opacity 0.7s ease;
+}
+
+.door-intro-overlay.is-opening .door-light-bloom {
+  opacity: 1;
+  animation: bloomPulse 1.5s ease forwards;
+}
+
+@keyframes bloomPulse {
+  0% { opacity: 0; transform: scale(0.75); }
+  40% { opacity: 0.95; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+.door-portal {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  perspective: 1800px;
+  cursor: pointer;
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.65);
+  border-left: 2px solid rgba(198, 150, 50, 0.35);
+  border-right: 2px solid rgba(198, 150, 50, 0.35);
+  overflow: hidden;
+}
+
+.door-intro-overlay.is-opening .door-portal {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+/* Individual door leaves with 3D swing perspective */
+.door-panel {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+  transition: transform 1.45s cubic-bezier(0.64, 0.04, 0.25, 1), opacity 0.55s ease 0.95s;
+}
+
+.door-panel-left {
+  transform-origin: left center;
+}
+
+.door-panel-right {
+  transform-origin: right center;
+}
+
+.door-intro-overlay.is-opening .door-panel-left {
+  transform: rotateY(-102deg) scale(1.03);
+}
+
+.door-intro-overlay.is-opening .door-panel-right {
+  transform: rotateY(102deg) scale(1.03);
+}
+
+.door-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  display: block;
+}
+
+/* Keep the carved brass inner seams perfectly aligned at the center */
+.door-image-left {
+  object-position: right center;
+}
+
+.door-image-right {
+  object-position: left center;
+}
+
+.door-panel-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(35, 8, 8, 0.42) 0%, transparent 18%, transparent 78%, rgba(30, 6, 6, 0.56) 100%);
+}
+
+.door-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(231, 198, 112, 0.2) 0%,
+    rgba(231, 198, 112, 0.85) 50%,
+    rgba(231, 198, 112, 0.2) 100%
+  );
+  box-shadow: 0 0 10px rgba(231, 198, 112, 0.55);
+  z-index: 4;
+  transition: opacity 0.25s ease;
+}
+
+.door-intro-overlay.is-opening .door-seam {
+  opacity: 0;
+}
+
+/* Subtle shimmering dust motes */
+.door-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.4s ease;
+}
+
+.door-intro-overlay.is-opening .door-embers {
+  opacity: 0;
+}
+
+.door-ember {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #f0a830 60%, transparent 100%);
+  box-shadow: 0 0 8px rgba(240, 168, 48, 0.8);
+  opacity: 0.2;
+  animation: emberFloat ease-in-out infinite;
+}
+
+@keyframes emberFloat {
+  0%, 100% { opacity: 0.15; transform: translateY(0) scale(0.8); }
+  50% { opacity: 0.9; transform: translateY(-16px) scale(1.2); }
+}
+
+/* Top Blessing Ribbon */
+.door-top-caption {
+  position: absolute;
+  top: clamp(22px, 5vh, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(52, 10, 10, 0.72);
+  border: 1px solid rgba(231, 198, 112, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.door-top-caption span {
+  font-family: var(--font-hindi);
+  font-size: clamp(0.82rem, 2.5vw, 0.98rem);
+  font-weight: 500;
+  color: #f8de99;
+  letter-spacing: 0.04em;
+}
+
+.door-intro-overlay.is-opening .door-top-caption {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-18px);
+}
+
+/* Central Interactive Seal Button */
+.door-seal-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  width: clamp(148px, 38vw, 178px);
+  height: clamp(148px, 38vw, 178px);
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.door-seal-btn:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.door-seal-btn:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.door-intro-overlay.is-opening .door-seal-btn {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.door-seal-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(231, 198, 112, 0.72);
+  box-shadow: 0 0 28px rgba(240, 168, 48, 0.45);
+  animation: sealPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); opacity: 0.78; }
+  50% { transform: scale(1.09); opacity: 0.25; }
+}
+
+.door-seal-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #9b2626 0%, #6b1414 58%, #3c0909 100%);
+  border: 2.5px solid #e7c670;
+  box-shadow:
+    inset 0 0 0 5px rgba(231, 198, 112, 0.22),
+    inset 0 2px 18px rgba(0, 0, 0, 0.45),
+    0 16px 42px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px;
+  text-align: center;
+}
+
+.door-seal-hindi {
+  font-family: var(--font-hindi);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f6d887;
+  line-height: 1.2;
+}
+
+.door-seal-monogram {
+  font-family: var(--font-royal);
+  font-size: clamp(1.35rem, 4.2vw, 1.65rem);
+  font-weight: 700;
+  color: #fff6dc;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.door-seal-date {
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248, 222, 153, 0.9);
+  margin-top: 2px;
+}
+
+.door-seal-cta {
+  margin-top: 7px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3d120c;
+  background: linear-gradient(135deg, #f8e3a1 0%, #d4a644 100%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Bottom Couple Caption */
+.door-bottom-hint {
+  position: absolute;
+  bottom: clamp(22px, 5vh, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(42, 8, 8, 0.66);
+  border: 1px solid rgba(231, 198, 112, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: opacity 0.35s ease;
+}
+
+.door-bottom-hint span {
+  font-family: var(--font-royal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fae6ad;
+}
+
+.hint-line {
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e7c670);
+}
+
+.hint-line:last-child {
+  background: linear-gradient(90deg, #e7c670, transparent);
+}
+
+.door-intro-overlay.is-opening .door-bottom-hint {
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .door-portal {
+    max-width: 100%;
+    border: none;
+    box-shadow: none;
+  }
+}

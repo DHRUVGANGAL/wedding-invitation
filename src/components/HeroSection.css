@@ -1,0 +1,350 @@
+.kashi-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(180deg, #ffda8b 0%, #fcb658 55%, #f3a142 100%);
+}
+
+/* Layer 1: Sunrise Sky */
+.hero-sky-layer {
+  position: absolute;
+  inset: -4% -2% 0;
+  z-index: 1;
+  will-change: transform;
+}
+
+.hero-sky-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+}
+
+.hero-sun-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 60%, rgba(255, 245, 195, 0.55) 0%, rgba(255, 196, 86, 0.25) 26%, transparent 56%),
+    linear-gradient(180deg, rgba(255, 244, 212, 0.42) 0%, transparent 48%);
+  pointer-events: none;
+  animation: sunBreath 6s ease-in-out infinite;
+}
+
+@keyframes sunBreath {
+  0%, 100% { opacity: 0.78; }
+  50% { opacity: 1; }
+}
+
+/* Layer 2: Upper Sky Invitation Typography */
+.hero-copy-stage {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 760px;
+  padding: clamp(58px, 9.5vh, 102px) 22px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.hero-copy-stage.hero-ready {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-invocation {
+  font-family: var(--font-hindi);
+  font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+  font-weight: 600;
+  color: #6b1a14;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 10px rgba(255, 243, 206, 0.85);
+}
+
+.hero-shiva {
+  font-family: var(--font-hindi);
+  font-size: clamp(0.76rem, 2.2vw, 0.92rem);
+  font-weight: 500;
+  color: #823117;
+  margin-top: 3px;
+  text-shadow: 0 1px 8px rgba(255, 243, 206, 0.85);
+}
+
+.hero-divider {
+  margin: 10px auto 8px;
+  width: min(260px, 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.kashi-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(280px, 78%);
+  margin: 0 auto;
+}
+
+.kashi-divider-line {
+  flex: 1;
+  height: 1px;
+  min-width: 28px;
+}
+
+.hero-kicker {
+  font-family: var(--font-royal);
+  font-size: clamp(0.7rem, 2vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: #8a2c14;
+  margin-bottom: 4px;
+}
+
+.hero-couple-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 8.6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #5d1212;
+  text-shadow:
+    0 2px 0 rgba(255, 242, 204, 0.72),
+    0 6px 26px rgba(255, 210, 120, 0.6);
+  margin: 2px 0 12px;
+}
+
+.hero-amp {
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  font-weight: 400;
+  color: #b84414;
+  line-height: 0.9;
+}
+
+.hero-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(93, 18, 18, 0.88);
+  border: 1px solid rgba(242, 206, 122, 0.78);
+  box-shadow: 0 8px 22px rgba(78, 16, 16, 0.28);
+  color: #fce7aa;
+  font-family: var(--font-royal);
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.hero-date-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f0b84c;
+  flex-shrink: 0;
+}
+
+.hero-venue-line {
+  margin-top: 9px;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.8vw, 1.24rem);
+  font-weight: 600;
+  font-style: italic;
+  color: #542214;
+  text-shadow: 0 1px 10px rgba(255, 244, 210, 0.9);
+}
+
+/* Layer 3: Transparent Ghats Foreground Artwork */
+.hero-fg-layer {
+  position: absolute;
+  inset: auto 0 -4px 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-fg-img {
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  min-height: 76%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  filter: drop-shadow(0 -8px 24px rgba(130, 52, 16, 0.14));
+}
+
+/* On mobile phones, let the portrait 2:3 ghats artwork fill edge-to-edge cleanly */
+@media (max-width: 768px) {
+  .hero-fg-img {
+    min-height: 92%;
+    object-fit: cover;
+    object-position: 38% bottom;
+  }
+
+  .hero-copy-stage {
+    padding-top: clamp(54px, 8vh, 84px);
+  }
+}
+
+@media (min-width: 769px) {
+  .hero-fg-img {
+    max-width: 1120px;
+    height: 92%;
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}
+
+/* Layer 4: Atmospheric Sparks & Falling Petals */
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.9s ease 0.4s;
+}
+
+.hero-atmosphere.is-active {
+  opacity: 1;
+}
+
+.hero-diya-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0%, #f5b43c 55%, transparent 100%);
+  box-shadow: 0 0 10px rgba(255, 198, 72, 0.85);
+  animation: sparkRise ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes sparkRise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.95; }
+  80% { opacity: 0.5; }
+  100% { transform: translateY(-110px) scale(1.2); opacity: 0; }
+}
+
+.hero-petal {
+  position: absolute;
+  top: -24px;
+  border-radius: 80% 0 80% 20%;
+  opacity: 0.72;
+  animation: petalDrift linear infinite;
+}
+
+.petal-crimson {
+  background: linear-gradient(135deg, #c93b3b, #8b1c1c);
+}
+
+.petal-saffron {
+  background: linear-gradient(135deg, #f59c2f, #d95d16);
+}
+
+.petal-gold {
+  background: linear-gradient(135deg, #fde28a, #d9a030);
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.75;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift, 32px), 106vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* Warm fade seam into parchment section below */
+.hero-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(253, 248, 238, 0) 0%,
+    rgba(247, 238, 219, 0.55) 55%,
+    #f7eedb 100%
+  );
+}
+
+/* Floating Scroll Button */
+.hero-scroll-btn {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 198, 112, 0.75);
+  background: rgba(78, 16, 16, 0.84);
+  color: #fce8b2;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px rgba(48, 10, 10, 0.35);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.8s, background 0.25s ease, transform 0.25s ease;
+  animation: gentleBounce 2.6s ease-in-out infinite;
+}
+
+.hero-scroll-btn.hero-ready {
+  opacity: 1;
+}
+
+.hero-scroll-btn:hover {
+  background: #6f1919;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-6px); }
+}
