@@ -61,7 +61,7 @@ export const WEDDING_CONFIG = {
       hindi: 'लगन लिखाई',
       title: 'Lagan Likhai',
       date: 'Thursday, 11 Feb 2027',
-      time: 'Timing to be shared soon',
+      time: '11:00 AM onwards',
       venue: 'Pahasu, Bulandshahr',
       attire: 'Traditional festive wear',
       description:
@@ -74,7 +74,7 @@ export const WEDDING_CONFIG = {
       hindi: 'महिला संगीत',
       title: 'Mahila Sangeet',
       date: 'Saturday, 13 Feb 2027',
-      time: 'Evening · Timing to be shared soon',
+      time: '6:00 PM onwards',
       venue: 'Shiv Mandir Dharmshala, Pahasu',
       attire: 'Royal ethnic shimmer, silk & jewel tones',
       description:
@@ -87,7 +87,7 @@ export const WEDDING_CONFIG = {
       hindi: 'हल्दी एवं मेहंदी',
       title: 'Haldi & Mehendi',
       date: 'Sunday, 14 Feb 2027',
-      time: 'Timing to be shared soon',
+      time: '11:00 AM onwards',
       venue: 'Pahasu, Bulandshahr',
       attire: 'Marigold yellow, lime & festive pastels',
       description:
