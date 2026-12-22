@@ -57,29 +57,42 @@ export const WEDDING_CONFIG = {
   // Update individual event timings & venues whenever finalized
   events: [
     {
+      id: 'lagan-likhai',
+      hindi: 'लगन लिखाई',
+      title: 'Lagan Likhai',
+      date: 'Thursday, 11 Feb 2027',
+      time: 'Timing to be shared soon',
+      venue: 'Pahasu, Bulandshahr',
+      attire: 'Traditional festive wear',
+      description:
+        'An auspicious family ceremony marking the sacred beginning of the wedding celebrations, with blessings and traditional rituals.',
+      icon: 'scroll',
+      showDirections: false,
+    },
+    {
+      id: 'sangeet',
+      hindi: 'महिला संगीत',
+      title: 'Mahila Sangeet',
+      date: 'Saturday, 13 Feb 2027',
+      time: 'Evening · Timing to be shared soon',
+      venue: 'Shiv Mandir Dharmshala, Pahasu',
+      attire: 'Royal ethnic shimmer, silk & jewel tones',
+      description:
+        'An unforgettable evening of music, dance, glowing lanterns, and heartfelt toasts welcoming both families together.',
+      icon: 'tabla',
+      showDirections: false,
+    },
+    {
       id: 'haldi-mehendi',
       hindi: 'हल्दी एवं मेहंदी',
       title: 'Haldi & Mehendi',
-      date: 'Friday, 12 Feb 2027',
+      date: 'Sunday, 14 Feb 2027',
       time: 'Timing to be shared soon',
       venue: 'Pahasu, Bulandshahr',
       attire: 'Marigold yellow, lime & festive pastels',
       description:
         'A sunlit day of sacred turmeric blessings, fragrant henna, folk songs, and joyful family laughter.',
       icon: 'marigold',
-      showDirections: false,
-    },
-    {
-      id: 'sangeet',
-      hindi: 'संगीत संध्या',
-      title: 'Sangeet & Evening Celebration',
-      date: 'Saturday, 13 Feb 2027',
-      time: 'Evening · Timing to be shared soon',
-      venue: 'Pahasu, Bulandshahr',
-      attire: 'Royal ethnic shimmer, silk & jewel tones',
-      description:
-        'An unforgettable evening of music, dance, glowing lanterns, and heartfelt toasts welcoming both families together.',
-      icon: 'tabla',
       showDirections: false,
     },
     {

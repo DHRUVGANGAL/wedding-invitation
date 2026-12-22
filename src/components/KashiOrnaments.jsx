@@ -118,6 +118,15 @@ export function DiyaIcon({ size = 20, className = '' }) {
 
 export function EventIcon({ type = 'agni' }) {
   switch (type) {
+    case 'scroll':
+      return (
+        <svg viewBox="0 0 36 36" width="26" height="26" fill="none" aria-hidden="true">
+          <rect x="9" y="8" width="18" height="20" rx="2.5" fill="#f0a830" fillOpacity="0.22" stroke="#7a1c1c" strokeWidth="1.5" />
+          <path d="M13 13.5H23M13 18H23M13 22.5H19" stroke="#7a1c1c" strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="18" cy="8" r="2.2" fill="#c85417" stroke="#e7c670" strokeWidth="0.9" />
+          <path d="M13 28C13 29.4 15.2 30.2 18 30.2C20.8 30.2 23 29.4 23 28" stroke="#c69632" strokeWidth="1.3" strokeLinecap="round" />
+        </svg>
+      );
     case 'marigold':
       return (
         <svg viewBox="0 0 36 36" width="26" height="26" fill="none" aria-hidden="true">
