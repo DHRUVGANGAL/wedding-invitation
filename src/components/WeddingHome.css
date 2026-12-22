@@ -307,6 +307,191 @@
   color: var(--crimson-deep);
 }
 
+/* Physical Hindi Invitation Card Typography & Layout */
+.hindi-card-inner {
+  font-family: var(--font-hindi);
+}
+
+.card-om {
+  font-family: var(--font-hindi);
+  font-size: clamp(1rem, 2.8vw, 1.18rem);
+  font-weight: 700;
+  color: var(--vermilion);
+  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+}
+
+.hindi-invite-block {
+  max-width: 640px;
+  margin: 4px auto 0;
+  font-family: var(--font-hindi);
+  color: var(--ink);
+}
+
+.card-salutation {
+  text-align: left;
+  font-size: clamp(0.92rem, 2.5vw, 1.02rem);
+  font-weight: 600;
+  color: var(--crimson-deep);
+  margin-bottom: 6px;
+}
+
+.card-grace-line {
+  font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.card-grandparents {
+  font-size: clamp(1.06rem, 3.3vw, 1.38rem);
+  font-weight: 700;
+  color: var(--crimson-deep);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.card-relation {
+  font-size: clamp(0.9rem, 2.4vw, 1rem);
+  color: var(--vermilion);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.couple-person-block {
+  padding: 6px 0;
+}
+
+.person-name {
+  font-family: var(--font-hindi);
+  font-size: clamp(1.55rem, 5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--crimson);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.person-detail {
+  font-size: clamp(0.86rem, 2.4vw, 0.98rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.person-residence {
+  margin-top: 3px;
+  font-size: clamp(0.84rem, 2.3vw, 0.94rem);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.sang-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 14px auto;
+  max-width: 240px;
+}
+
+.sang-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(182, 132, 40, 0.72), transparent);
+}
+
+.sang-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 150, 50, 0.65);
+  background: rgba(240, 168, 48, 0.14);
+  font-family: var(--font-hindi);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--crimson-deep);
+}
+
+.card-connector {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.union-title {
+  margin: 6px auto 12px;
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(198, 150, 50, 0.56);
+  background: linear-gradient(135deg, rgba(255, 249, 232, 0.95), rgba(247, 230, 188, 0.65));
+  font-family: var(--font-hindi);
+  font-size: clamp(1.3rem, 4.4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--crimson-deep);
+  line-height: 1.35;
+}
+
+.card-invite-copy {
+  margin-top: 6px;
+  font-size: clamp(0.9rem, 2.5vw, 1.04rem);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.card-family-divider {
+  margin: 26px auto 22px;
+}
+
+.family-honors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.family-honors-col {
+  padding: 12px 10px;
+  border-radius: 14px;
+  background: rgba(255, 250, 238, 0.72);
+  border: 1px solid rgba(198, 150, 50, 0.28);
+}
+
+.family-col-heading {
+  font-family: var(--font-hindi);
+  font-size: clamp(0.92rem, 2.4vw, 1.02rem);
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed rgba(198, 150, 50, 0.45);
+}
+
+.family-col-line {
+  font-family: var(--font-hindi);
+  font-size: clamp(0.82rem, 2.15vw, 0.92rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.family-col-line.is-emphasis {
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--crimson-deep);
+}
+
+@media (max-width: 680px) {
+  .family-honors-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card-salutation {
+    text-align: center;
+  }
+}
+
 /* ==========================================================================
    SECTION 2: COUNTDOWN & SCRATCH CARD
    ========================================================================== */
