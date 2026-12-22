@@ -39,7 +39,7 @@ export const WEDDING_CONFIG = {
     inviteLine2: 'कृपया नवदम्पति को आशीर्वाद प्रदान कर अनुग्रहीत करें ।',
     darshanabhilashi: {
       heading: 'दर्शनाभिलाषी :',
-      members: ['रिषभ, वैशव', 'ध्रुव गंगल'],
+      members: ['रिषभ, वैभव', 'ध्रुव गंगल'],
     },
     swagatotsuk: {
       heading: 'स्वागतोत्सुक :',
